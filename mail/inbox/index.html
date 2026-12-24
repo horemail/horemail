@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mailu — Kotak Masuk</title>
 <script>try{const t=localStorage.getItem('mailu-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="inbox.css">
-<script src="inbox.js" defer></script>
+<link rel="stylesheet" href="mailu.css">
+<script src="mailu.js" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -55,6 +55,7 @@
 </header>
 <div class="content">
 <section class="list-pane">
+<div class="load-bar" aria-hidden="true"></div>
 <div class="list-top">
 <div class="list-title-row">
 <label class="chk-wrap" id="checkAllWrap"><input type="checkbox" id="checkAll" aria-label="Pilih semua"><span class="box"><svg class="icon"><use href="#i-check"/></svg></span></label>
@@ -90,7 +91,6 @@
 <span class="err" id="accErr"></span>
 <div class="account-form-actions"><button class="btn btn-ghost sm" id="accCancel">Batal</button><button class="btn btn-accent sm" id="accSave">Tambah</button></div>
 </div>
-<div class="account-storage"><div class="storage-row"><span>Penyimpanan</span><b>2,4 / 15 GB</b></div><div class="bar"><span></span></div></div>
 <button class="account-item" id="accountReset"><svg class="icon"><use href="#i-refresh"/></svg> Reset data demo</button>
 </div>
 <div class="modal-scrim" id="modalScrim"></div>
