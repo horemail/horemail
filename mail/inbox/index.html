@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mailu — Kotak Masuk</title>
 <script>try{const t=localStorage.getItem('mailu-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="inbox.css">
-<script src="inbox.js" defer></script>
+<link rel="stylesheet" href="mailu.css">
+<script src="mailu.js" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -31,6 +31,8 @@
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5"/><path d="M20 16H7l3.5 3.5"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></symbol>
 <symbol id="i-mail-open" viewBox="0 0 24 24"><path d="M3.5 9.5 12 4l8.5 5.5V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="m3.5 9.5 8.5 5.5 8.5-5.5"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4.5 19.5h15"/></symbol>
@@ -39,10 +41,17 @@
 <div class="app" id="app">
 <div class="scrim" id="scrim"></div>
 <aside class="sidebar" id="sidebar">
-<div class="brand"><div class="logo">M</div><div><div class="brand-name">Mailu</div><div class="brand-sub">Kotak Masuk</div></div></div>
+<div class="brand"><div class="logo">M</div><div><div class="brand-name">Mailu</div><div class="brand-sub">Kotak Surat</div></div></div>
+<div class="acct-label">Akun aktif</div>
+<button class="acct-card" id="acctCard" aria-haspopup="menu" aria-expanded="false" title="Ganti alamat email">
+<span class="acct-av" id="acctAv">AR</span>
+<span class="acct-meta"><span class="acct-name" id="acctName">Arif Ramadhan</span><span class="acct-mail" id="acctMail">arif@nusantara.id</span></span>
+<span class="acct-unread" id="acctUnread" hidden>0</span>
+<svg class="icon acct-swap"><use href="#i-swap"/></svg>
+</button>
 <button class="compose-btn" id="composeBtn"><svg class="icon"><use href="#i-compose"/></svg> Tulis Email</button>
 <nav class="folders" id="folders"></nav>
-<div class="sidebar-foot"><div class="storage"><div class="storage-row"><span>Penyimpanan</span><b>2,4 / 15 GB</b></div><div class="bar"><span></span></div></div></div>
+<div class="sidebar-foot"><div class="storage"><div class="storage-row"><span>Penyimpanan</span><b id="storageUse">0 KB / 5 MB</b></div><div class="bar"><span id="storageBar"></span></div></div></div>
 </aside>
 <main class="main">
 <header class="topbar">
@@ -57,11 +66,12 @@
 <section class="list-pane">
 <div class="load-bar" aria-hidden="true"></div>
 <div class="list-top">
+<button class="acct-chip" id="acctChip" aria-haspopup="menu" aria-expanded="false"><span class="chip-dot"></span><span class="chip-mail" id="chipMail">arif@nusantara.id</span><svg class="icon"><use href="#i-down"/></svg></button>
 <div class="list-title-row">
 <label class="chk-wrap" id="checkAllWrap"><input type="checkbox" id="checkAll" aria-label="Pilih semua"><span class="box"><svg class="icon"><use href="#i-check"/></svg></span></label>
 <span class="list-title" id="listTitle">Kotak Masuk</span>
 <span class="list-count" id="listCount">0</span>
-<button class="icon-btn" id="refreshBtn" aria-label="Muat ulang"><svg class="icon"><use href="#i-refresh"/></svg></button>
+<button class="icon-btn" id="refreshBtn" aria-label="Sinkronkan"><svg class="icon"><use href="#i-refresh"/></svg></button>
 </div>
 <div class="tabs" id="tabs">
 <button class="tab active" data-tab="all">Semua</button>
@@ -81,8 +91,12 @@
 </main>
 </div>
 <div class="account-menu" id="accountMenu" role="menu" aria-label="Alamat email">
-<div class="account-menu-head"><span>Alamat email</span><span id="accCount">1/15</span></div>
+<div class="account-menu-head"><span>Akun aktif</span><span id="accCount">1/15</span></div>
+<div id="accActive"></div>
+<div class="account-sep"></div>
+<div class="account-menu-head sub" id="accOtherLabel"><span>Alamat lain</span><b id="accOtherCount">0</b></div>
 <div class="account-list" id="accountList"></div>
+<div class="account-sep"></div>
 <button class="account-add" id="accountAddBtn"><svg class="icon"><use href="#i-plus"/></svg> Tambah alamat email</button>
 <div class="acc-limit" id="accLimit" hidden>Batas maksimal 15 alamat tercapai.</div>
 <div class="account-form" id="accountForm" hidden>
@@ -91,7 +105,6 @@
 <span class="err" id="accErr"></span>
 <div class="account-form-actions"><button class="btn btn-ghost sm" id="accCancel">Batal</button><button class="btn btn-accent sm" id="accSave">Tambah</button></div>
 </div>
-<button class="account-item" id="accountReset"><svg class="icon"><use href="#i-refresh"/></svg> Reset data demo</button>
 </div>
 <div class="modal-scrim" id="modalScrim"></div>
 <section class="compose" id="compose" role="dialog" aria-modal="true" aria-labelledby="composeTitle">
@@ -100,13 +113,15 @@
 <div class="field"><label for="composeTo">Kepada</label><input id="composeTo" type="text" inputmode="email" placeholder="nama@contoh.com, nama2@contoh.com" autocomplete="off"><span class="err" id="composeToErr">Alamat email tidak valid.</span></div>
 <div class="field"><label for="composeSubject">Subjek</label><input id="composeSubject" type="text" placeholder="Subjek email" autocomplete="off"></div>
 <div class="field grow"><label for="composeBody">Isi pesan</label><textarea id="composeBody" placeholder="Tulis pesan…"></textarea></div>
+<div class="compose-atts" id="composeAtts" hidden></div>
 </div>
-<div class="compose-foot"><button class="send-btn send-lg" id="composeSend"><svg class="icon"><use href="#i-send"/></svg> Kirim</button><button class="icon-btn danger" id="composeDiscard" aria-label="Buang draf" title="Buang draf"><svg class="icon"><use href="#i-trash"/></svg></button></div>
+<div class="compose-foot"><button class="send-btn send-lg" id="composeSend"><svg class="icon"><use href="#i-send"/></svg> Kirim</button><button class="icon-btn" id="composeAttach" aria-label="Lampirkan file" title="Lampirkan file (maks 2 × 300 KB)"><svg class="icon"><use href="#i-clip"/></svg></button><input type="file" id="composeFile" multiple hidden><button class="icon-btn danger" id="composeDiscard" aria-label="Buang draf" title="Buang draf"><svg class="icon"><use href="#i-trash"/></svg></button></div>
 </section>
 <section class="confirm" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmText">
 <div class="confirm-text" id="confirmText"></div>
 <div class="confirm-actions"><button class="btn btn-ghost" id="confirmNo">Batal</button><button class="btn btn-danger" id="confirmYes">Hapus</button></div>
 </section>
 <div class="toast" id="toast" role="status"><svg class="icon"><use href="#i-check"/></svg><span id="toastText">Berhasil</span><button class="toast-act" id="toastAct" hidden>Urungkan</button></div>
+<div class="sr-only" id="live" aria-live="polite"></div>
 </body>
 </html>
