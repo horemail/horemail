@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Masuk — Horemail</title>
+<script>try{const t=localStorage.getItem('horemail-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="login.css">
+<script src="login.js" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><path d="M12 14.5v2.5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4.5 20 20"/><path d="M9.6 9.7A3 3 0 0 0 12 15a3 3 0 0 0 2.4-1.2"/><path d="M6.4 6.9C4 8.6 2.5 12 2.5 12s3.5 6.2 9.5 6.2c1.7 0 3.2-.5 4.4-1.2"/><path d="M18.6 15.1c1.9-1.7 2.9-3.1 2.9-3.1S18 5.8 12 5.8c-.8 0-1.6.1-2.3.3"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.4 7.4 0 0 1 14.4 0"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 3 19.2a1.2 1.2 0 0 0 1 1.8h16a1.2 1.2 0 0 0 1-1.8z"/><path d="M12 9.5v4.2"/><path d="M12 17.2h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><path d="M12 7.9h.01"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a7 7 0 0 0 11.1 11.1z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 5 6v6c0 4.2 2.9 7.4 7 8.8 4.1-1.4 7-4.6 7-8.8V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5 6.2 5.9A2 2 0 0 1 8.1 4.5h7.8a2 2 0 0 1 1.9 1.4l2.7 7.6"/><path d="M3.5 13.5V18a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-4.5"/><path d="M3.5 13.5h4.1a1 1 0 0 1 .9.6l.7 1.4h5.6l.7-1.4a1 1 0 0 1 .9-.6h4.1"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.4h5.4L10.2 21l7.9-10.6h-5.5z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.5" cy="15.5" r="4"/><path d="m11.4 12.6 8-8"/><path d="m16.4 7.6 2.2 2.2"/><path d="m14 10 2.2 2.2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 6.5A2.5 2.5 0 0 0 12.5 4H6.5A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4v5h-5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.5" cy="8.5" r="3.4"/><path d="M3.6 19.5a6 6 0 0 1 11.8 0"/><path d="M16.2 5.6a3.4 3.4 0 0 1 0 6.6"/><path d="M17.4 14.4a6 6 0 0 1 3 5.1"/></symbol>
+</svg>
+<div class="page">
+<aside class="brand-side">
+<div class="aurora" aria-hidden="true"></div>
+<div class="brand"><div class="logo">H</div><div class="brand-text"><div class="brand-name">Horemail</div><div class="brand-sub">horemail.com</div></div></div>
+<div class="mobile-tag">Kotak surat yang rapi, cepat, dan aman.</div>
+<div class="pitch">
+<h1>Kotak surat yang<br><em>rapi &amp; tenang.</em></h1>
+<p>Satu tempat untuk semua alamat emailmu. Tanpa berisik, tanpa ribet — dibuka mulus dari HP maupun desktop.</p>
+<ul class="feats">
+<li class="feat"><span class="feat-ic" style="--fh:var(--p-sky)"><svg class="icon"><use href="#i-users"/></svg></span><span><b class="feat-t">Banyak alamat, satu pintu</b><span class="feat-d">Hingga 15 alamat dengan kotak surat terpisah.</span></span></li>
+<li class="feat"><span class="feat-ic" style="--fh:var(--p-emerald)"><svg class="icon"><use href="#i-shield"/></svg></span><span><b class="feat-t">Aman secara default</b><span class="feat-d">Kata sandi di-hash, sesi punya masa berlaku.</span></span></li>
+<li class="feat"><span class="feat-ic" style="--fh:var(--p-violet)"><svg class="icon"><use href="#i-bolt"/></svg></span><span><b class="feat-t">Ringan dan ngebut</b><span class="feat-d">Tanpa aplikasi tambahan, langsung di peramban.</span></span></li>
+</ul>
+<div class="mock" aria-hidden="true">
+<div class="mock-row"><span class="mock-dot" style="--fh:var(--p-sky)"></span><span class="mock-lines"><i style="width:42%"></i><i style="width:76%"></i></span><span class="mock-pill">Baru</span></div>
+<div class="mock-row"><span class="mock-dot" style="--fh:var(--p-amber)"></span><span class="mock-lines"><i style="width:56%"></i><i style="width:64%"></i></span></div>
+<div class="mock-row"><span class="mock-dot" style="--fh:var(--p-emerald)"></span><span class="mock-lines"><i style="width:34%"></i><i style="width:82%"></i></span></div>
+</div>
+</div>
+<div class="side-foot">© 2026 Horemail · Dibuat untuk kotak surat yang lebih manusiawi.</div>
+</aside>
+<main class="auth-side">
+<header class="auth-top">
+<a class="ghost-link" href="../"><svg class="icon"><use href="#i-arrow-left"/></svg> horemail.com</a>
+<button class="icon-btn" id="themeBtn" aria-label="Ganti tema"><svg class="icon"><use id="themeIcon" href="#i-sun"/></svg></button>
+</header>
+<div class="auth-wrap">
+<div class="session-banner" id="sessionBanner" hidden>
+<span class="sb-ic"><svg class="icon"><use href="#i-check"/></svg></span>
+<span class="sb-text">Sudah masuk sebagai <b id="sessionMail">-</b></span>
+<span class="sb-actions"><a class="btn btn-primary sm" href="../">Buka Kotak Masuk</a><button class="btn btn-ghost sm" id="signOutBtn">Keluar</button></span>
+</div>
+<section class="card" id="viewLogin">
+<div class="card-head"><h2 class="card-title">Masuk ke Horemail</h2><p class="card-sub">Gunakan alamat email yang sudah terdaftar.</p></div>
+<div class="notice" id="loginNotice" role="alert" hidden><svg class="icon"><use href="#i-alert"/></svg><span></span></div>
+<form id="loginForm" novalidate>
+<div class="field"><label for="loginEmail">Alamat email</label><div class="input-wrap"><svg class="icon input-ic"><use href="#i-mail"/></svg><input id="loginEmail" type="email" inputmode="email" autocomplete="username" maxlength="120" placeholder="nama@horemail.com" required></div></div>
+<div class="field"><label for="loginPass">Kata sandi</label><div class="input-wrap"><svg class="icon input-ic"><use href="#i-lock"/></svg><input id="loginPass" type="password" autocomplete="current-password" maxlength="128" placeholder="Masukkan kata sandi" required><button type="button" class="eye" data-eye="loginPass" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg class="icon"><use href="#i-eye"/></svg></button></div><span class="hint caps" id="loginCaps" hidden>Caps Lock sedang aktif.</span></div>
+<div class="row-between">
+<label class="check"><input type="checkbox" id="remember" checked><span class="check-box"><svg class="icon"><use href="#i-check"/></svg></span> Ingat saya</label>
+<button type="button" class="btn-link" id="forgotLink">Lupa kata sandi?</button>
+</div>
+<button class="btn btn-primary block" id="loginBtn" type="submit" disabled><span class="spin"></span><span class="btn-text">Masuk</span></button>
+</form>
+<div class="demo">
+<div class="demo-head"><svg class="icon"><use href="#i-key"/></svg> Akun demo</div>
+<div class="demo-cred"><span class="mono">arif@horemail.com</span><span class="mono">Horemail2026!</span></div>
+<button class="btn btn-ghost sm block" id="demoFill" type="button" disabled>Isi otomatis</button>
+</div>
+<div class="divider"><span>baru di Horemail?</span></div>
+<button class="btn btn-ghost block" id="toRegister" type="button">Buat akun baru</button>
+</section>
+<section class="card" id="viewRegister" hidden>
+<button class="back-link" type="button" data-back><svg class="icon"><use href="#i-arrow-left"/></svg> Kembali ke masuk</button>
+<div class="card-head"><h2 class="card-title">Buat akun baru</h2><p class="card-sub">Isi data singkat, kotak suratmu langsung siap.</p></div>
+<div class="notice" id="regNotice" role="alert" hidden><svg class="icon"><use href="#i-alert"/></svg><span></span></div>
+<form id="regForm" novalidate>
+<div class="field"><label for="regName">Nama tampilan</label><div class="input-wrap"><svg class="icon input-ic"><use href="#i-user"/></svg><input id="regName" type="text" autocomplete="name" maxlength="60" placeholder="Nama kamu" required></div></div>
+<div class="field"><label for="regEmail">Alamat email</label><div class="input-wrap"><svg class="icon input-ic"><use href="#i-mail"/></svg><input id="regEmail" type="email" inputmode="email" autocomplete="username" maxlength="120" placeholder="nama@horemail.com" required></div></div>
+<div class="field"><label for="regPass">Kata sandi</label><div class="input-wrap"><svg class="icon input-ic"><use href="#i-lock"/></svg><input id="regPass" type="password" autocomplete="new-password" maxlength="128" placeholder="Minimal 8 karakter" required><button type="button" class="eye" data-eye="regPass" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg class="icon"><use href="#i-eye"/></svg></button></div>
+<div class="strength"><span class="meter"><i id="regBar"></i></span><span class="meter-label" id="regLabel">Kekuatan sandi</span></div>
+<ul class="reqs"><li class="req" id="reqLen"><svg class="icon"><use href="#i-check"/></svg>8 karakter</li><li class="req" id="reqCase"><svg class="icon"><use href="#i-check"/></svg>Huruf besar &amp; kecil</li><li class="req" id="reqNum"><svg class="icon"><use href="#i-check"/></svg>Angka</li><li class="req" id="reqSym"><svg class="icon"><use href="#i-check"/></svg>Simbol</li></ul>
+</div>
+<div class="field"><label for="regPass2">Ulangi kata sandi</label><div class="input-wrap"><svg class="icon input-ic"><use href="#i-lock"/></svg><input id="regPass2" type="password" autocomplete="new-password" maxlength="128" placeholder="Ketik ulang sandi" required><button type="button" class="eye" data-eye="regPass2" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg class="icon"><use href="#i-eye"/></svg></button></div></div>
+<label class="check terms"><input type="checkbox" id="terms"><span class="check-box"><svg class="icon"><use href="#i-check"/></svg></span> Saya setuju dengan Ketentuan Layanan &amp; Kebijakan Privasi Horemail.</label>
+<button class="btn btn-primary block" id="regBtn" type="submit" disabled><span class="spin"></span><span class="btn-text">Buat akun</span></button>
+</form>
+</section>
+<section class="card" id="viewForgot" hidden>
+<button class="back-link" type="button" data-back><svg class="icon"><use href="#i-arrow-left"/></svg> Kembali</button>
+<div class="card-head"><h2 class="card-title">Pulihkan kata sandi</h2><p class="card-sub">Kode verifikasi dikirim ke alamat emailmu.</p></div>
+<div class="steps" id="steps"><span class="step-dot active" data-s="1"><i>1</i>Email</span><span class="step-dot" data-s="2"><i>2</i>Kode</span><span class="step-dot" data-s="3"><i>3</i>Sandi baru</span></div>
+<div id="fpStep1">
+<div class="notice" id="fpNotice1" role="alert" hidden><svg class="icon"><use href="#i-alert"/></svg><span></span></div>
+<form id="fpForm1" novalidate>
+<div class="field"><label for="fpEmail">Alamat email</label><div class="input-wrap"><svg class="icon input-ic"><use href="#i-mail"/></svg><input id="fpEmail" type="email" inputmode="email" autocomplete="username" maxlength="120" placeholder="nama@horemail.com" required></div></div>
+<button class="btn btn-primary block" id="fpBtn1" type="submit" disabled><span class="spin"></span><span class="btn-text">Kirim kode</span></button>
+</form>
+</div>
+<div id="fpStep2" hidden>
+<div class="notice" id="fpNotice2" role="alert" hidden><svg class="icon"><use href="#i-alert"/></svg><span></span></div>
+<div class="demo code-demo" id="demoCode"><div class="demo-head"><svg class="icon"><use href="#i-key"/></svg> Kode demo</div><div class="code-row"><span class="mono big" id="demoCodeVal">000000</span><button class="icon-btn" id="copyCode" type="button" aria-label="Salin kode"><svg class="icon"><use href="#i-copy"/></svg></button></div><span class="demo-note">Belum ada server email, jadi kode ditampilkan di sini.</span></div>
+<form id="fpForm2" novalidate>
+<div class="field"><label for="fpCode">Kode verifikasi 6 digit</label><input id="fpCode" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required></div>
+<button class="btn btn-primary block" id="fpBtn2" type="submit" disabled><span class="spin"></span><span class="btn-text">Verifikasi kode</span></button>
+</form>
+<div class="row-between center">
+<button class="btn-link" id="resendBtn" type="button"><svg class="icon"><use href="#i-refresh"/></svg> Kirim ulang</button>
+<button class="btn-link muted" id="fpBackEmail" type="button">Ganti alamat</button>
+</div>
+</div>
+<div id="fpStep3" hidden>
+<div class="notice" id="fpNotice3" role="alert" hidden><svg class="icon"><use href="#i-alert"/></svg><span></span></div>
+<form id="fpForm3" novalidate>
+<div class="field"><label for="fpPass">Kata sandi baru</label><div class="input-wrap"><svg class="icon input-ic"><use href="#i-lock"/></svg><input id="fpPass" type="password" autocomplete="new-password" maxlength="128" placeholder="Minimal 8 karakter" required><button type="button" class="eye" data-eye="fpPass" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg class="icon"><use href="#i-eye"/></svg></button></div>
+<div class="strength"><span class="meter"><i id="fpBar"></i></span><span class="meter-label" id="fpLabel">Kekuatan sandi</span></div>
+</div>
+<div class="field"><label for="fpPass2">Ulangi kata sandi</label><div class="input-wrap"><svg class="icon input-ic"><use href="#i-lock"/></svg><input id="fpPass2" type="password" autocomplete="new-password" maxlength="128" placeholder="Ketik ulang sandi" required><button type="button" class="eye" data-eye="fpPass2" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg class="icon"><use href="#i-eye"/></svg></button></div></div>
+<button class="btn btn-primary block" id="fpBtn3" type="submit" disabled><span class="spin"></span><span class="btn-text">Simpan kata sandi</span></button>
+</form>
+</div>
+</section>
+<p class="legal">Mode demo: akun dan sesi disimpan di perangkat ini menggunakan hash PBKDF2, belum terhubung ke server Horemail.</p>
+<noscript><p class="legal">Aktifkan JavaScript untuk menggunakan halaman masuk ini.</p></noscript>
+</div>
+</main>
+</div>
+<div class="toast" id="toast" role="status"><svg class="icon"><use href="#i-check"/></svg><span id="toastText">Berhasil</span></div>
+</body>
+</html>
