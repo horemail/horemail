@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "horemail",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/admin", "/admin/*"]
+  },
+  // Jangan aktifkan alamat *.workers.dev: ia melewati kebijakan Access di domain utama.
+  "workers_dev": false,
+  "preview_urls": false
+}
